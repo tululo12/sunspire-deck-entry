@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUNSPIRE DECK — a roguelike deckbuilder</title>
+<meta name="description" content="Climb the sun spire over 9 floors: branch the map, draft a deck, earn relics, slay Cinderwyrm.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ffe3b3; }
+  body { display: grid; place-items: center; }
+  #game { display: block; touch-action: none; cursor: pointer;
+          box-shadow: 0 18px 60px rgba(122, 60, 8, 0.35); }
+</style>
+</head>
+<body>
+<canvas id="game" width="1024" height="640"
+  aria-label="Sunspire Deck: choose a path up the spire, play cards from your hand to fight, draft new cards after every victory, and slay the dragon on floor 9"></canvas>
+<p id="status" role="status" aria-live="polite"
+   style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
+<script type="module" src="./src/main.js"></script>
+<noscript><p style="font-family:sans-serif">Sunspire Deck needs JavaScript: it is a canvas card game.</p></noscript>
+</body>
+</html>
