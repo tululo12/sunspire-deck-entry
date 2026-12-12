@@ -122,7 +122,7 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   ctx.shadowBlur = 10;
   ctx.shadowOffsetY = 5;
   rr(ctx, x, y, w, h, 14);
-  ctx.fillStyle = '#fff8e6';
+  ctx.fillStyle = '#fffdf4';
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.lineWidth = 4;
@@ -132,35 +132,37 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   rr(ctx, x + 5, y + 5, w - 10, h * 0.26, 10);
   ctx.fillStyle = s.color;
   ctx.fill();
-  const nameSize = Math.min(31, (w * 1.66) / Math.max(6, s.name.length));
-  text(ctx, s.name, x + w / 2 + w * 0.05, y + h * 0.145, nameSize, '#ffffff');
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.fill();
+  const nameSize = Math.min(34, (w * 1.42) / Math.max(6, s.name.length));
+  text(ctx, s.name, x + w / 2 + w * 0.07, y + h * 0.145, nameSize, '#ffffff');
   // Painted scene window.
   const wy = y + h * 0.34, wh = h * 0.34;
   rr(ctx, x + 9, wy, w - 18, wh, 9);
   const grad = ctx.createLinearGradient(x, wy, x, wy + wh);
-  grad.addColorStop(0, '#ffe9b8');
-  grad.addColorStop(1, '#ffc98a');
+  grad.addColorStop(0, '#fff6da');
+  grad.addColorStop(1, '#ffe3ae');
   ctx.fillStyle = grad;
   ctx.fill();
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = '#8a5a28';
   ctx.stroke();
-  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.42, s.color);
+  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.48, s.color);
   // Effect text, two lines if needed, as large as the face allows.
   const words = s.text.split(', ');
   const ty = y + h * 0.81;
-  if (words.length > 1 && w < 185) {
-    text(ctx, words[0], x + w / 2, ty - h * 0.06, Math.min(29, w * 0.17), '#3d2210');
-    text(ctx, words[1], x + w / 2, ty + h * 0.065, Math.min(29, w * 0.17), '#3d2210');
+  if (words.length > 1 && w < 205) {
+    text(ctx, words[0], x + w / 2, ty - h * 0.065, Math.min(37, w * 0.2), '#3d2210');
+    text(ctx, words[1], x + w / 2, ty + h * 0.07, Math.min(37, w * 0.2), '#3d2210');
   } else {
-    text(ctx, s.text, x + w / 2, ty, Math.min(30, (w * 1.62) / Math.max(7, s.text.length)), '#3d2210');
+    text(ctx, s.text, x + w / 2, ty, Math.min(38, (w * 1.72) / Math.max(7, s.text.length)), '#3d2210');
   }
   // Cost orb, top-left, overlapping the band.
   ctx.beginPath();
-  ctx.arc(x + 4, y + 4, w * 0.175, 0, 7);
+  ctx.arc(x + 4, y + 4, w * 0.155, 0, 7);
   ctx.fillStyle = '#ffb703';
   ctx.fill();
-  ctx.lineWidth = 3.5;
+  ctx.lineWidth = 4;
   ctx.strokeStyle = '#5a3418';
   ctx.stroke();
   text(ctx, String(s.cost), x + 4, y + 5, w * 0.22, '#4a2408');

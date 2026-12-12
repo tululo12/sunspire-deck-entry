@@ -1,11 +1,12 @@
-// Screenshot presets (?shot=cover|combat|victory|defeat). Each one builds a
+// Screenshot presets (?shot=cover|combat|victory|draft). Each one builds a
 // rich, exact mid-run state so the contact sheet shows real systems:
-// relics, intent, block, a grown deck, and both end states. v2 frames the
-// bigger fighters: the damage floater sits beside the golem's glowing core.
+// relics, intent, block, a grown deck, the draft and the branching map.
+// v3 stages giant readable moments: four huge cards in hand, and the
+// pick-1-of-3 draft beside the 9-floor path panel.
 
 import { startCombat } from './combat.js';
 
-export const SHOT_NAMES = ['cover', 'combat', 'victory', 'defeat'];
+export const SHOT_NAMES = ['cover', 'combat', 'victory', 'draft'];
 
 function grownDeck(G) {
   G.deck = [
@@ -43,16 +44,16 @@ export function applyShot(G, shot) {
     c.block = 8;
     c.energy = 2;
     c.turn = 3;
+    // Four cards left after EMBER+ was just played: each one giant.
     c.hand = [
-      { id: 'ember', up: true }, { id: 'guard', up: false },
-      { id: 'sunfall', up: false }, { id: 'mend', up: false },
-      { id: 'insight', up: false },
+      { id: 'sunfall', up: false }, { id: 'guard', up: true },
+      { id: 'mend', up: false }, { id: 'aegis', up: false },
     ];
     c.drawPile = G.deck.slice(0, 6);
     c.discard = G.deck.slice(6, 9);
-    G.message = 'EMBER+ hits SPIRE GOLEM!';
+    G.message = 'EMBER+ HITS GOLEM!';
     G.now = 10;
-    G.floaters = [{ x: 672, y: 338, text: '-20', color: '#d92b1c', born: 9.55 }];
+    G.floaters = [{ x: 688, y: 318, text: '-20', color: '#d92b1c', born: 9.62 }];
     return;
   }
 
@@ -66,6 +67,28 @@ export function applyShot(G, shot) {
     grownDeck(G);
     G.deck.push({ id: 'strike', up: true }, { id: 'ember', up: false });
     G.screen = 'victory';
+    return;
+  }
+  if (shot === 'draft') {
+    // Just beat the floor-5 elite: relic won, gold banked, and the run's
+    // core choice on screen with the branching climb beside it.
+    G.floor = 5;
+    G.col = 0;
+    G.nodesDone = 5;
+    G.hp = 41;
+    G.gold = 174;
+    G.relics = ['thorns'];
+    grownDeck(G);
+    for (let r = 0; r < 5; r++) G.map[r][0].done = true;
+    G.reward = {
+      gold: 42,
+      relic: 'sunstone',
+      choices: [
+        { id: 'ember', up: true }, { id: 'aegis', up: false },
+        { id: 'bloodsun', up: false },
+      ],
+    };
+    G.screen = 'reward';
     return;
   }
   if (shot === 'defeat') {
