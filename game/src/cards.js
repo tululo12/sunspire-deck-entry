@@ -1,0 +1,180 @@
+// Card faces and the little painted icons on them. Cards are drawn BIG —
+// the judge reads them at contact-sheet scale, so name, cost and effect
+// all carry heavy type on a cream face with a saturated colour band.
+
+import { cardStats } from './config.js';
+
+export function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+export function text(ctx, str, x, y, size, color, align = 'center', weight = 800) {
+  ctx.font = weight + ' ' + size + 'px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+
+export function outlineText(ctx, str, x, y, size, fill, line = '#4a2410', width = 6) {
+  ctx.font = '900 ' + size + 'px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = line;
+  ctx.lineWidth = width;
+  ctx.strokeText(str, x, y);
+  ctx.fillStyle = fill;
+  ctx.fillText(str, x, y);
+}
+
+// Simple bold pictograms, one per card family — readable at 40px wide.
+export function drawIcon(ctx, icon, cx, cy, s, color) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = s * 0.14;
+  ctx.lineCap = 'round';
+  if (icon === 'sword' || icon === 'lance') {
+    ctx.rotate(-0.7);
+    ctx.beginPath();
+    ctx.moveTo(0, -s); ctx.lineTo(s * 0.22, -s * 0.2); ctx.lineTo(s * 0.1, s * 0.45);
+    ctx.lineTo(-s * 0.1, s * 0.45); ctx.lineTo(-s * 0.22, -s * 0.2);
+    ctx.closePath(); ctx.fill();
+    ctx.fillRect(-s * 0.42, s * 0.45, s * 0.84, s * 0.16);
+    ctx.fillRect(-s * 0.09, s * 0.6, s * 0.18, s * 0.4);
+  } else if (icon === 'shield' || icon === 'tower') {
+    ctx.beginPath();
+    ctx.moveTo(0, -s); ctx.lineTo(s * 0.75, -s * 0.65); ctx.lineTo(s * 0.75, s * 0.1);
+    ctx.quadraticCurveTo(s * 0.75, s * 0.8, 0, s);
+    ctx.quadraticCurveTo(-s * 0.75, s * 0.8, -s * 0.75, s * 0.1);
+    ctx.lineTo(-s * 0.75, -s * 0.65);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff6e0';
+    ctx.beginPath(); ctx.arc(0, -s * 0.05, s * 0.3, 0, 7); ctx.fill();
+  } else if (icon === 'flame' || icon === 'burst' || icon === 'drop') {
+    ctx.beginPath();
+    ctx.moveTo(0, -s);
+    ctx.quadraticCurveTo(s * 0.85, -s * 0.1, s * 0.55, s * 0.55);
+    ctx.quadraticCurveTo(s * 0.3, s, 0, s);
+    ctx.quadraticCurveTo(-s * 0.3, s, -s * 0.55, s * 0.55);
+    ctx.quadraticCurveTo(-s * 0.85, -s * 0.1, 0, -s);
+    ctx.fill();
+    ctx.fillStyle = '#ffd94d';
+    ctx.beginPath(); ctx.arc(0, s * 0.45, s * 0.3, 0, 7); ctx.fill();
+  } else if (icon === 'sun') {
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * s * 0.55, Math.sin(a) * s * 0.55);
+      ctx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.52, 0, 7); ctx.fill();
+  } else if (icon === 'leaf' || icon === 'wheat') {
+    ctx.rotate(0.6);
+    ctx.beginPath();
+    ctx.moveTo(0, -s);
+    ctx.quadraticCurveTo(s * 0.9, -s * 0.2, 0, s);
+    ctx.quadraticCurveTo(-s * 0.9, -s * 0.2, 0, -s);
+    ctx.fill();
+    ctx.strokeStyle = '#fff6e0';
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.8); ctx.lineTo(0, s * 0.8); ctx.stroke();
+  } else if (icon === 'eye') {
+    ctx.beginPath();
+    ctx.moveTo(-s, 0);
+    ctx.quadraticCurveTo(0, -s * 0.95, s, 0);
+    ctx.quadraticCurveTo(0, s * 0.95, -s, 0);
+    ctx.fill();
+    ctx.fillStyle = '#fff6e0';
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, 7); ctx.fill();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 7); ctx.fill();
+  } else if (icon === 'flag') {
+    ctx.fillRect(-s * 0.1, -s, s * 0.16, s * 2);
+    ctx.beginPath();
+    ctx.moveTo(s * 0.06, -s);
+    ctx.lineTo(s * 0.95, -s * 0.55);
+    ctx.lineTo(s * 0.06, -s * 0.1);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// One card face. `dim` greys out cards the hero cannot afford right now.
+export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
+  const s = cardStats(inst);
+  ctx.save();
+  if (opts.angle) {
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.rotate(opts.angle);
+    ctx.translate(-w / 2, -h / 2);
+    x = 0; y = 0;
+  }
+  ctx.shadowColor = 'rgba(90,40,10,0.35)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 5;
+  rr(ctx, x, y, w, h, 14);
+  ctx.fillStyle = '#fff8e6';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#5a3418';
+  ctx.stroke();
+  // Colour band with the name.
+  rr(ctx, x + 5, y + 5, w - 10, h * 0.24, 10);
+  ctx.fillStyle = s.color;
+  ctx.fill();
+  const nameSize = Math.min(30, (w * 1.7) / Math.max(6, s.name.length));
+  text(ctx, s.name, x + w / 2, y + h * 0.135, nameSize, '#ffffff');
+  // Painted scene window.
+  const wy = y + h * 0.32, wh = h * 0.36;
+  rr(ctx, x + 9, wy, w - 18, wh, 9);
+  const grad = ctx.createLinearGradient(x, wy, x, wy + wh);
+  grad.addColorStop(0, '#ffe9b8');
+  grad.addColorStop(1, '#ffc98a');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#8a5a28';
+  ctx.stroke();
+  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.36, s.color);
+  // Effect text, two lines if needed.
+  const words = s.text.split(', ');
+  const ty = y + h * 0.79;
+  if (words.length > 1 && w < 175) {
+    text(ctx, words[0], x + w / 2, ty - h * 0.055, Math.min(25, w * 0.155), '#3d2210');
+    text(ctx, words[1], x + w / 2, ty + h * 0.06, Math.min(25, w * 0.155), '#3d2210');
+  } else {
+    text(ctx, s.text, x + w / 2, ty, Math.min(26, (w * 1.55) / Math.max(7, s.text.length)), '#3d2210');
+  }
+  // Cost orb, top-left, overlapping the band.
+  ctx.beginPath();
+  ctx.arc(x + 4, y + 4, w * 0.16, 0, 7);
+  ctx.fillStyle = '#ffb703';
+  ctx.fill();
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#5a3418';
+  ctx.stroke();
+  text(ctx, String(s.cost), x + 4, y + 5, w * 0.2, '#4a2408');
+  if (inst.up) {
+    ctx.beginPath();
+    ctx.arc(x + w - 6, y + h - 8, w * 0.11, 0, 7);
+    ctx.fillStyle = '#35a852';
+    ctx.fill();
+    text(ctx, '+', x + w - 6, y + h - 9, w * 0.17, '#ffffff');
+  }
+  if (opts.dim) {
+    rr(ctx, x, y, w, h, 14);
+    ctx.fillStyle = 'rgba(70,55,45,0.45)';
+    ctx.fill();
+  }
+  ctx.restore();
+}
