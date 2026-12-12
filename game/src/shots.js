@@ -1,6 +1,7 @@
 // Screenshot presets (?shot=cover|combat|victory|defeat). Each one builds a
 // rich, exact mid-run state so the contact sheet shows real systems:
-// relics, intent, block, a grown deck, and both end states.
+// relics, intent, block, a grown deck, and both end states. v2 frames the
+// bigger fighters: the damage floater sits beside the golem's glowing core.
 
 import { startCombat } from './combat.js';
 
@@ -49,9 +50,9 @@ export function applyShot(G, shot) {
     ];
     c.drawPile = G.deck.slice(0, 6);
     c.discard = G.deck.slice(6, 9);
-    G.message = 'Played EMBER+ on SPIRE GOLEM!';
+    G.message = 'EMBER+ hits SPIRE GOLEM!';
     G.now = 10;
-    G.floaters = [{ x: 788, y: 216, text: '-20', color: '#d92b1c', born: 9.55 }];
+    G.floaters = [{ x: 672, y: 338, text: '-20', color: '#d92b1c', born: 9.55 }];
     return;
   }
 

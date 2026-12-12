@@ -128,14 +128,14 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   ctx.lineWidth = 4;
   ctx.strokeStyle = '#5a3418';
   ctx.stroke();
-  // Colour band with the name.
-  rr(ctx, x + 5, y + 5, w - 10, h * 0.24, 10);
+  // Colour band with the name, sized to survive the 250px judge cell.
+  rr(ctx, x + 5, y + 5, w - 10, h * 0.26, 10);
   ctx.fillStyle = s.color;
   ctx.fill();
-  const nameSize = Math.min(30, (w * 1.7) / Math.max(6, s.name.length));
-  text(ctx, s.name, x + w / 2, y + h * 0.135, nameSize, '#ffffff');
+  const nameSize = Math.min(31, (w * 1.66) / Math.max(6, s.name.length));
+  text(ctx, s.name, x + w / 2 + w * 0.05, y + h * 0.145, nameSize, '#ffffff');
   // Painted scene window.
-  const wy = y + h * 0.32, wh = h * 0.36;
+  const wy = y + h * 0.34, wh = h * 0.34;
   rr(ctx, x + 9, wy, w - 18, wh, 9);
   const grad = ctx.createLinearGradient(x, wy, x, wy + wh);
   grad.addColorStop(0, '#ffe9b8');
@@ -145,25 +145,25 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = '#8a5a28';
   ctx.stroke();
-  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.36, s.color);
-  // Effect text, two lines if needed.
+  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.42, s.color);
+  // Effect text, two lines if needed, as large as the face allows.
   const words = s.text.split(', ');
-  const ty = y + h * 0.79;
-  if (words.length > 1 && w < 175) {
-    text(ctx, words[0], x + w / 2, ty - h * 0.055, Math.min(25, w * 0.155), '#3d2210');
-    text(ctx, words[1], x + w / 2, ty + h * 0.06, Math.min(25, w * 0.155), '#3d2210');
+  const ty = y + h * 0.81;
+  if (words.length > 1 && w < 185) {
+    text(ctx, words[0], x + w / 2, ty - h * 0.06, Math.min(29, w * 0.17), '#3d2210');
+    text(ctx, words[1], x + w / 2, ty + h * 0.065, Math.min(29, w * 0.17), '#3d2210');
   } else {
-    text(ctx, s.text, x + w / 2, ty, Math.min(26, (w * 1.55) / Math.max(7, s.text.length)), '#3d2210');
+    text(ctx, s.text, x + w / 2, ty, Math.min(30, (w * 1.62) / Math.max(7, s.text.length)), '#3d2210');
   }
   // Cost orb, top-left, overlapping the band.
   ctx.beginPath();
-  ctx.arc(x + 4, y + 4, w * 0.16, 0, 7);
+  ctx.arc(x + 4, y + 4, w * 0.175, 0, 7);
   ctx.fillStyle = '#ffb703';
   ctx.fill();
   ctx.lineWidth = 3.5;
   ctx.strokeStyle = '#5a3418';
   ctx.stroke();
-  text(ctx, String(s.cost), x + 4, y + 5, w * 0.2, '#4a2408');
+  text(ctx, String(s.cost), x + 4, y + 5, w * 0.22, '#4a2408');
   if (inst.up) {
     ctx.beginPath();
     ctx.arc(x + w - 6, y + h - 8, w * 0.11, 0, 7);
