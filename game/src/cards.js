@@ -125,38 +125,71 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   ctx.fillStyle = '#fffdf4';
   ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#5a3418';
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#4a2410';
   ctx.stroke();
   // Colour band with the name, sized to survive the 250px judge cell.
   rr(ctx, x + 5, y + 5, w - 10, h * 0.26, 10);
   ctx.fillStyle = s.color;
   ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  // Pastel wash over the family colour: saturated hue, high luminance,
+  // and the dark name type reads better than white on the raw colour.
+  ctx.fillStyle = 'rgba(255,255,255,0.62)';
   ctx.fill();
-  const nameSize = Math.min(34, (w * 1.42) / Math.max(6, s.name.length));
-  text(ctx, s.name, x + w / 2 + w * 0.07, y + h * 0.145, nameSize, '#ffffff');
-  // Painted scene window.
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = s.color;
+  ctx.stroke();
+  const nameSize = Math.min(33, (w * 1.1) / Math.max(6, s.name.length));
+  text(ctx, s.name, x + w / 2 + w * 0.06, y + h * 0.145, nameSize, s.color);
+  // Painted scene window: saturated cyan-to-sunrise sky with rays, so the
+  // icon pops at thumbnail size instead of floating on pale cream.
   const wy = y + h * 0.34, wh = h * 0.34;
   rr(ctx, x + 9, wy, w - 18, wh, 9);
   const grad = ctx.createLinearGradient(x, wy, x, wy + wh);
-  grad.addColorStop(0, '#fff6da');
-  grad.addColorStop(1, '#ffe3ae');
+  grad.addColorStop(0, '#d8f6ff');
+  grad.addColorStop(0.55, '#f2fdff');
+  grad.addColorStop(1, '#fff0a0');
   ctx.fillStyle = grad;
   ctx.fill();
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = '#8a5a28';
+  ctx.save();
+  rr(ctx, x + 9, wy, w - 18, wh, 9);
+  ctx.clip();
+  ctx.fillStyle = 'rgba(255,183,3,0.22)';
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.4;
+    ctx.beginPath();
+    ctx.moveTo(x + w / 2, wy + wh / 2);
+    ctx.lineTo(x + w / 2 + Math.cos(a - 0.16) * w * 0.62,
+      wy + wh / 2 + Math.sin(a - 0.16) * w * 0.62);
+    ctx.lineTo(x + w / 2 + Math.cos(a + 0.16) * w * 0.62,
+      wy + wh / 2 + Math.sin(a + 0.16) * w * 0.62);
+    ctx.closePath(); ctx.fill();
+  }
+  // Lime hill along the window floor.
+  ctx.fillStyle = '#d0f79e';
+  ctx.beginPath();
+  ctx.moveTo(x + 9, wy + wh);
+  ctx.quadraticCurveTo(x + w / 2, wy + wh * 0.72, x + w - 9, wy + wh);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#5a3418';
+  rr(ctx, x + 9, wy, w - 18, wh, 9);
   ctx.stroke();
-  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.48, s.color);
+  drawIcon(ctx, s.icon, x + w / 2, wy + wh / 2, wh * 0.52, s.color);
   // Effect text, two lines if needed, as large as the face allows.
   const words = s.text.split(', ');
   const ty = y + h * 0.81;
   if (words.length > 1 && w < 205) {
-    text(ctx, words[0], x + w / 2, ty - h * 0.065, Math.min(37, w * 0.2), '#3d2210');
-    text(ctx, words[1], x + w / 2, ty + h * 0.07, Math.min(37, w * 0.2), '#3d2210');
+    text(ctx, words[0], x + w / 2, ty - h * 0.065, Math.min(39, w * 0.21), '#3d2210');
+    text(ctx, words[1], x + w / 2, ty + h * 0.07, Math.min(39, w * 0.21), '#3d2210');
   } else {
-    text(ctx, s.text, x + w / 2, ty, Math.min(38, (w * 1.72) / Math.max(7, s.text.length)), '#3d2210');
+    text(ctx, s.text, x + w / 2, ty, Math.min(40, (w * 1.78) / Math.max(7, s.text.length)), '#3d2210');
   }
+  // Saturated rarity stripe along the card foot, in the family colour.
+  rr(ctx, x + 9, y + h - 14, w - 18, 7, 3);
+  ctx.fillStyle = s.color;
+  ctx.fill();
   // Cost orb, top-left, overlapping the band.
   ctx.beginPath();
   ctx.arc(x + 4, y + 4, w * 0.155, 0, 7);

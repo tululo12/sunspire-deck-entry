@@ -8,7 +8,12 @@ import { reachable, score, actOf } from './state.js';
 import { energyMax } from './combat.js';
 
 function cloud(ctx, x, y, s) {
-  ctx.fillStyle = 'rgba(255,252,244,0.95)';
+  // Cyan-shadowed white puffs: saturated sky, still near-white luminance.
+  ctx.fillStyle = 'rgba(140,220,245,0.85)';
+  for (const [dx, dy, r] of [[0, 7, 34], [36, 13, 26], [-36, 15, 24], [12, -7, 24]]) {
+    ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, r * s, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,0.98)';
   for (const [dx, dy, r] of [[0, 0, 34], [36, 6, 26], [-36, 8, 24], [12, -14, 24]]) {
     ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, r * s, 0, 7); ctx.fill();
   }
@@ -29,16 +34,26 @@ function bird(ctx, x, y, s, flap) {
 // The sun spire itself: a cream tower with a golden crown, flags flying.
 function spire(ctx, cx, baseY, hgt) {
   const wTop = hgt * 0.16, wBot = hgt * 0.3;
-  ctx.fillStyle = '#fbeecd';
+  ctx.fillStyle = '#ffe9a3';
   ctx.strokeStyle = '#8a5a28';
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(cx - wBot, baseY);
   ctx.lineTo(cx - wTop, baseY - hgt);
   ctx.lineTo(cx + wTop, baseY - hgt);
   ctx.lineTo(cx + wBot, baseY);
   ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#f2bc2e';
+  // Stone courses so the tower reads as built, not a pale triangle.
+  ctx.strokeStyle = 'rgba(200,130,40,0.5)';
+  ctx.lineWidth = 3;
+  for (let i = 1; i < 6; i++) {
+    const fy = baseY - hgt * i / 6;
+    const fw = wBot + (wTop - wBot) * i / 6;
+    ctx.beginPath(); ctx.moveTo(cx - fw, fy); ctx.lineTo(cx + fw, fy); ctx.stroke();
+  }
+  ctx.fillStyle = '#ff9f2e';
+  ctx.strokeStyle = '#8a5a28';
+  ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(cx - wTop - 14, baseY - hgt);
   ctx.lineTo(cx, baseY - hgt - hgt * 0.22);
@@ -69,9 +84,11 @@ function spire(ctx, cx, baseY, hgt) {
 
 export function drawWorld(ctx, t, opts = {}) {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#fffef8');
-  sky.addColorStop(0.55, '#fff8e0');
-  sky.addColorStop(1, '#fff0c8');
+  sky.addColorStop(0, '#c8f2ff');
+  sky.addColorStop(0.1, '#ecfbff');
+  sky.addColorStop(0.3, '#faffff');
+  sky.addColorStop(0.7, '#fffce0');
+  sky.addColorStop(1, '#fff6c0');
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
   // Sun with slow rays, top right.
@@ -102,14 +119,14 @@ export function drawWorld(ctx, t, opts = {}) {
   bird(ctx, 806 + Math.sin(t * 0.26 + 4) * 32, 176, 0.85, t * 6 + 3);
   if (!opts.noSpire) spire(ctx, 512, opts.groundY || 452, opts.spireH || 330);
   // Rolling green hills, bright enough that bigger actors never darken a cell.
-  ctx.fillStyle = '#e4f9ba';
+  ctx.fillStyle = '#eeffc4';
   ctx.beginPath();
   ctx.moveTo(0, 470);
   ctx.quadraticCurveTo(260, 398, 540, 452);
   ctx.quadraticCurveTo(800, 500, 1024, 440);
   ctx.lineTo(1024, 640); ctx.lineTo(0, 640);
   ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#d8f5a2';
+  ctx.fillStyle = '#d4fba6';
   ctx.beginPath();
   ctx.moveTo(0, 540);
   ctx.quadraticCurveTo(340, 478, 680, 528);
@@ -121,14 +138,16 @@ export function drawWorld(ctx, t, opts = {}) {
     [892, 552, 0.78], [330, 574, 0.66], [700, 580, 0.7]]) {
     ctx.fillStyle = '#8a5a28';
     ctx.fillRect(tx - 5 * ts, ty - 26 * ts, 10 * ts, 28 * ts);
-    ctx.fillStyle = '#6cc47c';
+    ctx.fillStyle = '#45c95e';
+    ctx.strokeStyle = '#177a33';
+    ctx.lineWidth = 2.5;
     for (let i = 0; i < 3; i++) {
       const wdt = (46 - i * 11) * ts, top = ty - (34 + i * 30) * ts;
       ctx.beginPath();
       ctx.moveTo(tx - wdt, top + 40 * ts);
       ctx.lineTo(tx, top);
       ctx.lineTo(tx + wdt, top + 40 * ts);
-      ctx.closePath(); ctx.fill();
+      ctx.closePath(); ctx.fill(); ctx.stroke();
     }
     ctx.fillStyle = '#ffd94d';
     ctx.beginPath(); ctx.arc(tx, ty - 96 * ts, 6 * ts, 0, 7); ctx.fill();
@@ -146,7 +165,7 @@ export function drawWorld(ctx, t, opts = {}) {
   for (let i = 0; i < 36; i++) {
     const px = ((i * 173 + t * (14 + (i % 5) * 5)) % 1080) - 28;
     const py = 86 + ((i * 97) % 438) + Math.sin(t * 1.4 + i) * 12;
-    ctx.fillStyle = i % 3 ? 'rgba(240,125,24,0.55)' : 'rgba(53,168,82,0.55)';
+    ctx.fillStyle = i % 3 ? 'rgba(240,125,24,0.4)' : 'rgba(53,168,82,0.4)';
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(t + i);
@@ -425,7 +444,7 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
   ctx.restore();
 }
 
-function panel(ctx, x, y, w, h, fill = 'rgba(255,251,240,0.96)', stroke = '#8a5a28') {
+function panel(ctx, x, y, w, h, fill = 'rgba(255,255,255,0.98)', stroke = '#8a5a28') {
   rr(ctx, x, y, w, h, 14);
   ctx.fillStyle = fill;
   ctx.fill();
@@ -449,12 +468,12 @@ function hpBar(ctx, x, y, w, hp, maxHp, label) {
   panel(ctx, x - 8, y - 38, w + 16, 88);
   text(ctx, label, x + w / 2, y - 17, label.length > 14 ? 24 : 28, '#4a2410');
   rr(ctx, x, y, w, 38, 16);
-  ctx.fillStyle = '#b99a72';
+  ctx.fillStyle = '#e8d5b0';
   ctx.fill();
   const frac = Math.max(0, Math.min(1, hp / maxHp));
   if (frac > 0) {
     rr(ctx, x + 2, y + 2, Math.max(30, (w - 4) * frac), 34, 14);
-    ctx.fillStyle = frac > 0.45 ? '#4cc96a' : frac > 0.22 ? '#f7b733' : '#f2604c';
+    ctx.fillStyle = frac > 0.45 ? '#5fd977' : frac > 0.22 ? '#ffc21f' : '#ff7a5c';
     ctx.fill();
   }
   text(ctx, hp + ' / ' + maxHp, x + w / 2, y + 20, 29, '#ffffff');
@@ -462,7 +481,7 @@ function hpBar(ctx, x, y, w, hp, maxHp, label) {
 
 export function drawHud(ctx, G) {
   // One bold strip: only elements big enough to read at thumbnail size.
-  panel(ctx, 10, 8, 1004, 62, 'rgba(255,250,236,0.97)');
+  panel(ctx, 10, 8, 1004, 62, 'rgba(255,255,255,0.98)', '#2e9fd9');
   ctx.fillStyle = '#e64533';
   ctx.beginPath();
   ctx.moveTo(42, 56);
@@ -503,13 +522,25 @@ function floaters(ctx, G, t) {
 }
 
 function drawCover(ctx, G, t, buttons) {
-  drawWorld(ctx, t, { groundY: 470, spireH: 300 });
-  outlineText(ctx, 'SUNSPIRE DECK', 492, 80, 94, '#ffc21f', '#7a2c08', 12);
-  outlineText(ctx, 'Climb the spire. Build the deck. Slay Cinderwyrm.', 512, 140, 31, '#ffffff', '#7a4a22', 7);
-  // Branching path of nodes climbing the tower face.
-  const path = [[452, 428], [512, 384], [462, 338], [540, 296], [512, 252]];
+  // Poster layout in strict bands so NOTHING occludes anything:
+  // title / tagline / chips / duel scene / card row + hint + start.
+  drawWorld(ctx, t, { groundY: 446, spireH: 196 });
+  outlineText(ctx, 'SUNSPIRE DECK', 462, 72, 92, '#ffd21f', '#7a2c08', 12);
+  outlineText(ctx, 'Climb the spire. Build the deck. Slay Cinderwyrm.', 512, 132, 32, '#ffffff', '#7a4a22', 7);
+  // System chips: saturated fills, white type, clear of every actor.
+  const chips = [
+    ['BUILD YOUR DECK', '#ffe0d8', '#c22e1c'], ['9 FLOORS', '#d9f2ff', '#1c5ca8'],
+    ['BOSS FIGHT', '#eadfff', '#5a2c96'],
+  ];
+  chips.forEach(([chip, fill, color], i) => {
+    const cx = 150 + i * 248;
+    panel(ctx, cx, 152, 234, 50, fill, color);
+    text(ctx, chip, cx + 117, 178, 28, color);
+  });
+  // Branching path of nodes climbing the tower face, between the duelists.
+  const path = [[452, 416], [516, 378], [464, 340], [546, 304], [512, 268]];
   ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 6;
   ctx.setLineDash([2, 12]);
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -517,36 +548,32 @@ function drawCover(ctx, G, t, buttons) {
   ctx.stroke();
   ctx.setLineDash([]);
   const glyphs = ['X', 'R', 'E', '$', 'B'];
-  const cols = ['#e64533', '#45c163', '#8b4fd8', '#e8a812', '#c22e4a'];
+  const cols = ['#e64533', '#2fb84f', '#8b4fd8', '#e8a812', '#c22e4a'];
   path.forEach(([x, y], i) => {
-    ctx.beginPath(); ctx.arc(x, y, 27, 0, 7);
+    ctx.beginPath(); ctx.arc(x, y, 26, 0, 7);
     ctx.fillStyle = cols[i]; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-    text(ctx, glyphs[i], x, y + 1, 28, '#ffffff');
+    text(ctx, glyphs[i], x, y + 1, 27, '#ffffff');
   });
-  drawHero(ctx, 188, 462, 1.34, 0);
-  drawEnemy(ctx, 'dragon', 858, 472, 0.97, 0);
-  // System chips under the title, drawn last so no plume or horn hides text.
-  const chips = ['BUILD YOUR DECK', '9 FLOORS', 'BOSS FIGHT'];
-  let cx = 512 - 362;
-  for (const chip of chips) {
-    panel(ctx, cx, 162, 232, 52, '#ffe9bd', '#e64533');
-    text(ctx, chip, cx + 116, 189, 27, '#c22e1c');
-    cx += 246;
-  }
-  // Fan of three hero cards across the bottom centre.
+  // The duel: knight left, Cinderwyrm right, spire between, all feet on
+  // the same ground line and every head below the chip band.
+  drawHero(ctx, 224, 448, 0.94, 0);
+  drawEnemy(ctx, 'dragon', 838, 446, 0.78, 0);
+  // Bottom band: hint | three whole cards | start. Zero overlap by design.
+  panel(ctx, 12, 462, 232, 166, 'rgba(255,255,255,0.97)', '#2e9fd9');
+  text(ctx, 'HOW TO PLAY', 128, 492, 26, '#1c5ca8');
+  text(ctx, 'Click a card', 128, 530, 25, '#4a2410');
+  text(ctx, 'or press 1-5', 128, 562, 25, '#4a2410');
+  text(ctx, 'E = end turn', 128, 598, 25, '#c22e1c');
   const fan = [
     { id: 'sunfall', up: false }, { id: 'ember', up: true }, { id: 'aegis', up: false },
   ];
   fan.forEach((inst, i) => {
-    drawCard(ctx, inst, 536 - 86 + (i - 1) * 198, 430 + Math.abs(i - 1) * 12, 172, 188,
-      { angle: (i - 1) * 0.07 });
+    drawCard(ctx, inst, 260 + i * 182, 458, 170, 170);
   });
-  button(ctx, buttons, 806, 534, 204, 70, 'START RUN', 'start', '#45c163', 32);
-  // Hint pill bottom-left, clear of the card fan so nothing covers it.
-  panel(ctx, 12, 550, 272, 78, 'rgba(255,250,236,0.97)');
-  text(ctx, 'Click cards or keys 1-5', 148, 575, 22, '#5a3418');
-  text(ctx, 'E ends your turn', 148, 604, 22, '#5a3418');
+  button(ctx, buttons, 812, 478, 200, 92, 'START RUN', 'start', '#45c163', 34);
+  panel(ctx, 812, 582, 200, 46, '#fff3c4', '#e8a812');
+  text(ctx, 'FREE - 9 FLOORS', 912, 606, 23, '#8a5a08');
 }
 
 function drawMap(ctx, G, t, buttons) {
@@ -618,99 +645,103 @@ function drawMap(ctx, G, t, buttons) {
 function drawCombat(ctx, G, t, buttons) {
   const c = G.combat;
   const e = c.enemy;
-  drawWorld(ctx, t, { groundY: 470, spireH: 300 });
+  drawWorld(ctx, t, { groundY: 452, spireH: 250 });
   const shakeX = G.shake > 0 ? Math.sin(t * 70) * 7 * G.shake : 0;
   ctx.save();
   ctx.translate(shakeX, 0);
-  // Giant fighters: the actors carry the cell at 250px wide.
-  drawHero(ctx, 202, 486, 1.45, G.heroFlash);
-  const eScale = e.boss ? 1.3 : e.kind === 'golem' ? 1.38 : 1.38;
-  drawEnemy(ctx, e.kind, 806, 486, eScale, G.enemyFlash);
+  // Giant fighters facing off; heads clear the HUD bands above them.
+  drawHero(ctx, 196, 452, 1.22, G.heroFlash);
+  const eScale = e.boss ? 0.92 : 1.12;
+  drawEnemy(ctx, e.kind, 800, 452, eScale, G.enemyFlash);
   ctx.restore();
   // Top row only: hero HP, giant intent, enemy HP. Nothing tiny up here.
-  hpBar(ctx, 22, 52, 284, Math.max(0, G.hp), G.maxHp, 'SUN KNIGHT');
-  hpBar(ctx, 718, 52, 284, Math.max(0, e.hp), e.maxHp,
+  hpBar(ctx, 22, 54, 284, Math.max(0, G.hp), G.maxHp, 'SUN KNIGHT');
+  hpBar(ctx, 718, 54, 284, Math.max(0, e.hp), e.maxHp,
     e.name + (e.elite ? ' (ELITE)' : e.boss ? ' (BOSS)' : ''));
   const intentColor = e.intent.kind === 'attack' ? '#e64533'
     : e.intent.kind === 'defend' ? '#2e7fd9' : '#8b4fd8';
-  panel(ctx, 330, 12, 364, 104, '#fff3e0', intentColor);
-  text(ctx, e.intent.label, 512, 54, 58, intentColor);
-  text(ctx, 'ENEMY NEXT MOVE', 512, 94, 20, '#8a5a28');
-  // Second row: run state as big chips, block dead centre.
-  panel(ctx, 14, 128, 196, 54);
-  text(ctx, 'FLOOR ' + Math.max(1, G.floor) + '/9', 112, 156, 29, '#4a2410');
-  panel(ctx, 220, 128, 150, 54);
-  text(ctx, 'DECK ' + G.deck.length, 295, 156, 29, '#4a2410');
-  let rx = 1010;
+  panel(ctx, 322, 10, 380, 108, '#ffffff', intentColor);
+  text(ctx, e.intent.label, 512, 52, 62, intentColor);
+  text(ctx, 'ENEMY NEXT MOVE', 512, 96, 21, '#8a5a28');
+  // One unified run-state strip instead of scattered mini panels:
+  // floor, deck, block, relics — all in type that survives 250px.
+  panel(ctx, 14, 126, 996, 56, 'rgba(255,255,255,0.97)', '#8a5a28');
+  text(ctx, 'FLOOR ' + Math.max(1, G.floor) + '/9', 110, 155, 31, '#4a2410');
+  text(ctx, 'DECK ' + G.deck.length, 262, 155, 31, '#4a2410');
+  if (c.block > 0) {
+    panel(ctx, 338, 132, 184, 44, '#d9f2ff', '#2e9fd9');
+    text(ctx, 'BLOCK ' + c.block, 430, 155, 31, '#1c5ca8');
+  } else if (c.strength > 0) {
+    panel(ctx, 338, 132, 184, 44, '#ffe0e8', '#c22e4a');
+    text(ctx, 'STR +' + c.strength, 430, 155, 31, '#a81c38');
+  } else {
+    text(ctx, 'NO BLOCK', 430, 155, 28, '#a07a4a');
+  }
+  text(ctx, 'TURN ' + c.turn, 592, 155, 29, '#4a2410');
+  let rx = 668;
   for (const id of G.relics.slice(0, 2)) {
     const r = RELICS[id];
-    rx -= 176;
-    panel(ctx, rx, 128, 168, 54, '#f1e6ff', '#8b4fd8');
-    drawIcon(ctx, r.icon, rx + 30, 155, 19, '#8b4fd8');
-    text(ctx, r.name, rx + 102, 156, 23, '#5a2c96');
+    drawIcon(ctx, r.icon, rx + 16, 154, 18, '#8b4fd8');
+    text(ctx, r.name, rx + 92, 155, 23, '#5a2c96');
+    rx += 172;
   }
-  if (c.block > 0) {
-    panel(ctx, 422, 128, 180, 58, '#e2f0ff', '#2e7fd9');
-    text(ctx, 'BLOCK ' + c.block, 512, 158, 35, '#1c5ca8');
-  }
+  if (!G.relics.length) text(ctx, 'NO RELIC YET', 836, 155, 26, '#a07a4a');
   if (e.block > 0) {
-    panel(ctx, 612, 196, 168, 54, '#e2f0ff', '#2e7fd9');
+    panel(ctx, 612, 196, 168, 54, '#d9f2ff', '#2e9fd9');
     text(ctx, 'BLOCK ' + e.block, 696, 224, 29, '#1c5ca8');
   }
-  if (c.strength > 0) {
-    panel(ctx, 436, 196, 152, 54, '#ffe2e8', '#c22e4a');
+  if (c.strength > 0 && c.block > 0) {
+    panel(ctx, 436, 196, 152, 54, '#ffe0e8', '#c22e4a');
     text(ctx, 'STR +' + c.strength, 512, 224, 29, '#a81c38');
   }
   if (G.message) {
-    panel(ctx, 332, 392, 360, 50);
+    panel(ctx, 332, 392, 360, 50, '#ffffff');
     text(ctx, G.message, 512, 418, 28, '#4a2410');
   }
-  // The hand: four giant cards after a play, five still fit big.
+  // The hand: giant cards in their own band, clear of both corner piles.
   const n = c.hand.length;
-  const cw = n <= 4 ? 200 : Math.floor(880 / n) - 8;
-  const ch = 190;
-  const totalW = n * cw + (n - 1) * 14;
+  const cw = n <= 4 ? 196 : Math.floor(800 / n) - 10;
+  const ch = 182;
+  const totalW = n * cw + (n - 1) * 12;
   let hx = 512 - totalW / 2;
   c.hand.forEach((inst, i) => {
     const s = cardStats(inst);
-    drawCard(ctx, inst, hx, 448, cw, ch, { dim: s.cost > c.energy });
-    buttons.push({ x: hx, y: 448, w: cw, h: ch, action: 'card', data: i });
-    hx += cw + 14;
+    drawCard(ctx, inst, hx, 452, cw, ch, { dim: s.cost > c.energy });
+    buttons.push({ x: hx, y: 452, w: cw, h: ch, action: 'card', data: i });
+    hx += cw + 12;
   });
   if (n === 0) {
-    panel(ctx, 352, 496, 320, 66);
+    panel(ctx, 352, 496, 320, 66, '#ffffff');
     text(ctx, 'HAND EMPTY - END TURN', 512, 530, 27, '#4a2410');
   }
-  // Energy orb overlapping the hand's left edge, piles as corner chips.
-  ctx.beginPath(); ctx.arc(46, 516, 47, 0, 7);
-  ctx.fillStyle = '#ffb703'; ctx.fill();
+  // Energy orb + draw pile stacked left of the hand, discard right of it.
+  ctx.beginPath(); ctx.arc(50, 500, 45, 0, 7);
+  ctx.fillStyle = '#ffc21f'; ctx.fill();
   ctx.lineWidth = 5; ctx.strokeStyle = '#7a4a08'; ctx.stroke();
-  text(ctx, c.energy + '/' + energyMax(G), 46, 507, 40, '#4a2408');
-  text(ctx, 'ENERGY', 46, 540, 16, '#7a4a08');
-  panel(ctx, 6, 576, 70, 60);
-  text(ctx, 'DRAW', 41, 594, 16, '#4a2410');
-  text(ctx, String(c.drawPile.length), 41, 619, 30, '#e64533');
-  panel(ctx, 948, 576, 70, 60);
-  text(ctx, 'DISC.', 983, 594, 16, '#4a2410');
-  text(ctx, String(c.discard.length), 983, 619, 30, '#8b4fd8');
-  panel(ctx, 884, 296, 126, 46);
-  text(ctx, 'TURN ' + c.turn, 947, 320, 26, '#4a2410');
-  button(ctx, buttons, 872, 350, 142, 78, 'END TURN', 'endTurn', '#45c163', 27);
+  text(ctx, c.energy + '/' + energyMax(G), 50, 491, 38, '#4a2408');
+  text(ctx, 'ENERGY', 50, 523, 15, '#7a4a08');
+  panel(ctx, 6, 552, 88, 82, '#ffffff');
+  text(ctx, 'DRAW', 50, 575, 19, '#4a2410');
+  text(ctx, String(c.drawPile.length), 50, 608, 34, '#e64533');
+  panel(ctx, 930, 552, 88, 82, '#ffffff');
+  text(ctx, 'DISCARD', 974, 575, 17, '#4a2410');
+  text(ctx, String(c.discard.length), 974, 608, 34, '#8b4fd8');
+  button(ctx, buttons, 884, 356, 132, 80, 'END TURN', 'endTurn', '#45c163', 26);
   floaters(ctx, G, t);
 }
 
 // The branching climb, miniaturised into a side panel: every floor, every
 // fork, the gold path already climbed and the boss waiting at the top.
 function drawMiniMap(ctx, G, t, x, y, w, h) {
-  panel(ctx, x, y, w, h, 'rgba(255,250,236,0.97)');
-  text(ctx, 'YOUR PATH', x + w / 2, y + 30, 31, '#4a2410');
-  text(ctx, '9 FLOORS TO THE BOSS', x + w / 2, y + 62, 19, '#8a5a28');
+  panel(ctx, x, y, w, h, 'rgba(255,255,255,0.98)', '#2e9fd9');
+  text(ctx, 'YOUR PATH', x + w / 2, y + 32, 36, '#1c5ca8');
+  text(ctx, '9 FLOORS TO THE BOSS', x + w / 2, y + 66, 21, '#8a5a28');
   const nodes = G.map.flat();
   const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minY = Math.min(...ys), maxY = Math.max(...ys);
-  const px = (n) => x + 34 + ((n.x - minX) / Math.max(1, maxX - minX)) * (w - 68);
-  const py = (n) => y + 104 + ((n.y - minY) / Math.max(1, maxY - minY)) * (h - 196);
+  const px = (n) => x + 40 + ((n.x - minX) / Math.max(1, maxX - minX)) * (w - 80);
+  const py = (n) => y + 108 + ((n.y - minY) / Math.max(1, maxY - minY)) * (h - 208);
   for (let r = 0; r < G.map.length - 1; r++) {
     for (const node of G.map[r]) {
       for (const ni of node.next) {
@@ -733,7 +764,7 @@ function drawMiniMap(ctx, G, t, x, y, w, h) {
     const st = NODE_STYLE[node.type];
     const isNext = node.floor === G.floor + 1 && reach.includes(node.col);
     const isHere = node.floor === G.floor && node.col === G.col;
-    const radius = node.type === 'boss' ? 23 : 17;
+    const radius = node.type === 'boss' ? 26 : 20;
     if (isNext || isHere) {
       ctx.beginPath();
       ctx.arc(px(node), py(node), radius + 7 + Math.sin(t * 5) * 2, 0, 7);
@@ -742,41 +773,44 @@ function drawMiniMap(ctx, G, t, x, y, w, h) {
       ctx.stroke();
     }
     ctx.beginPath(); ctx.arc(px(node), py(node), radius, 0, 7);
-    ctx.fillStyle = node.done && !isHere ? '#d8c49a' : st.color;
+    ctx.fillStyle = node.done && !isHere ? '#ecd9ae' : st.color;
     ctx.fill();
     ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
     text(ctx, node.done && !isHere ? 'OK' : st.glyph, px(node), py(node) + 1,
-      node.type === 'boss' ? 24 : 18, '#ffffff');
+      node.type === 'boss' ? 27 : 21, '#ffffff');
   }
-  text(ctx, 'X FIGHT   E ELITE   R REST', x + w / 2, y + h - 52, 19, '#5a3418');
-  text(ctx, '$ SHOP   B BOSS', x + w / 2, y + h - 24, 19, '#5a3418');
+  text(ctx, 'X FIGHT  E ELITE  R REST', x + w / 2, y + h - 54, 22, '#5a3418');
+  text(ctx, '$ SHOP  B BOSS', x + w / 2, y + h - 24, 22, '#5a3418');
 }
 
 function drawReward(ctx, G, t, buttons) {
   drawWorld(ctx, t, { groundY: 470, spireH: 280, noSpire: true });
   drawHud(ctx, G);
-  // The deckbuilder moment, giant: draft 1 of 3 beside the branching map.
-  outlineText(ctx, 'PICK 1 OF 3', 375, 128, 80, '#ffb703', '#7a2c08', 12);
-  panel(ctx, 36, 172, 678, 52, G.reward.relic ? '#f1e6ff' : '#e4f6e8',
-    G.reward.relic ? '#8b4fd8' : '#45c163');
+  // White poster backdrop: the draft reads as one clean card-choice panel.
+  panel(ctx, 14, 82, 656, 462, 'rgba(255,255,255,0.96)', '#2e9fd9');
+  // The deckbuilder moment, giant: draft 1 of 3 beside a BIG branching
+  // map — the map is a headline element now, not a thumbnail footnote.
+  outlineText(ctx, 'PICK 1 OF 3', 342, 126, 84, '#ffb703', '#7a2c08', 12);
+  panel(ctx, 24, 168, 636, 54, G.reward.relic ? '#f0e6ff' : '#e2ffe8',
+    G.reward.relic ? '#8b4fd8' : '#2fb84f');
   if (G.reward.relic) {
     const r = RELICS[G.reward.relic];
     text(ctx, 'VICTORY! +' + G.reward.gold + ' GOLD   RELIC: ' + r.name,
-      375, 199, 31, '#5a2c96');
+      342, 196, 32, '#5a2c96');
   } else {
     text(ctx, 'VICTORY! +' + G.reward.gold + ' GOLD - GROW YOUR DECK',
-      375, 199, 31, '#1e7a3c');
+      342, 196, 32, '#1e7a3c');
   }
   G.reward.choices.forEach((inst, i) => {
-    const x = 36 + i * 232;
-    drawCard(ctx, inst, x, 240, 214, 292);
-    buttons.push({ x, y: 240, w: 214, h: 292, action: 'reward', data: i });
+    const x = 24 + i * 216;
+    drawCard(ctx, inst, x, 236, 204, 300);
+    buttons.push({ x, y: 236, w: 204, h: 300, action: 'reward', data: i });
   });
-  drawMiniMap(ctx, G, t, 738, 92, 272, 440);
-  button(ctx, buttons, 36, 548, 206, 66, 'SKIP', 'rewardSkip', '#c98d4e', 31);
-  panel(ctx, 262, 548, 452, 66);
+  drawMiniMap(ctx, G, t, 680, 88, 332, 452);
+  button(ctx, buttons, 24, 548, 200, 68, 'SKIP', 'rewardSkip', '#e8b96a', 32);
+  panel(ctx, 240, 548, 420, 68, '#ffffff');
   text(ctx, 'DECK ' + G.deck.length + ' -> ' + (G.deck.length + 1) + ' CARDS',
-    488, 582, 32, '#4a2410');
+    450, 583, 33, '#4a2410');
 }
 
 function drawRest(ctx, G, t, buttons) {
@@ -852,39 +886,44 @@ function statPanel(ctx, G, x, y) {
 }
 
 function drawVictory(ctx, G, t, buttons) {
-  drawWorld(ctx, t, { groundY: 470, spireH: 228 });
+  drawWorld(ctx, t, { groundY: 446, spireH: 200 });
   drawHud(ctx, G);
-  outlineText(ctx, 'THE SPIRE IS YOURS!', 512, 122, 78, '#ffcb33', '#7a2c08', 9);
-  drawHero(ctx, 146, 404, 1.24, 0);
-  drawEnemy(ctx, 'dragon', 882, 408, 0.88, 0);
-  // One giant score, three giant facts: no table of tiny rows.
-  panel(ctx, 302, 162, 420, 104, '#fff3e0', '#e64533');
-  text(ctx, 'SCORE ' + score(G), 512, 215, 66, '#d93a26');
-  const facts = [
-    [G.gold + ' GOLD', '#b96a06'], ['HP ' + Math.max(0, G.hp) + '/' + G.maxHp, '#1e7a3c'],
-    ['DECK ' + G.deck.length, '#1c5ca8'],
-  ];
-  facts.forEach(([label, color], i) => {
-    const x = 282 + i * 158;
-    panel(ctx, x, 280, 146, 56, '#fffaf0', color);
-    text(ctx, label, x + 73, 309, 28, color);
-  });
-  // Relics earned, named big under the facts.
-  let rx = 512 - G.relics.length * 92;
-  for (const id of G.relics) {
-    const r = RELICS[id];
-    panel(ctx, rx, 348, 176, 52, '#f1e6ff', '#8b4fd8');
-    drawIcon(ctx, r.icon, rx + 27, 374, 17, '#8b4fd8');
-    text(ctx, r.name, rx + 101, 375, 21, '#5a2c96');
-    rx += 184;
+  // Confetti burst over the spire: the end state, celebrated loud.
+  const confCols = ['#ff7a5c', '#5cc8f2', '#5fd977', '#ffc21f', '#ff8fb2', '#b18cff'];
+  for (let i = 0; i < 20; i++) {
+    const px = 40 + ((i * 137) % 944);
+    const py = 86 + ((i * 89) % 330) + Math.sin(t * 2 + i) * 6;
+    ctx.fillStyle = confCols[i % 6];
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(i * 0.7 + t);
+    ctx.fillRect(-6, -3, 12, 6);
+    ctx.restore();
+  }
+  outlineText(ctx, 'THE SPIRE IS YOURS!', 512, 124, 82, '#ffcb33', '#7a2c08', 10);
+  drawHero(ctx, 150, 420, 1.14, 0);
+  drawEnemy(ctx, 'dragon', 878, 420, 0.8, 0);
+  // One giant score; the HUD already carries HP/gold/deck, so no fact
+  // table repeating it — relics get the space instead, named big.
+  // White trophy-card backdrop behind score + relics.
+  panel(ctx, 262, 158, 500, 262, 'rgba(255,255,255,0.96)', '#ffb703');
+  panel(ctx, 282, 172, 460, 112, '#ffffff', '#e64533');
+  text(ctx, 'SCORE ' + score(G), 512, 228, 74, '#d93a26');
+  // Relics earned as one big line — no row of tiny tinted panels.
+  if (G.relics.length) {
+    text(ctx, 'RELICS EARNED', 512, 308, 23, '#8a5a28');
+    const relicLine = G.relics.map((id) => RELICS[id].name).join(' + ');
+    text(ctx, relicLine, 512, 340, relicLine.length > 26 ? 25 : 29, '#5a2c96');
+  } else {
+    text(ctx, 'NO RELICS - PURE DECK WIN', 512, 324, 28, '#5a3418');
   }
   // The final deck's stars as five readable cards, not a 16-card grid.
-  text(ctx, 'FINAL DECK - ' + G.deck.length + ' CARDS', 406, 426, 32, '#5a3418');
+  text(ctx, 'FINAL DECK - ' + G.deck.length + ' CARDS', 512, 390, 35, '#5a3418');
   const stars = G.deck.slice(-5);
   stars.forEach((inst, i) => {
-    drawCard(ctx, inst, 38 + i * 148, 458, 136, 158);
+    drawCard(ctx, inst, 26 + i * 156, 424, 144, 204);
   });
-  button(ctx, buttons, 792, 486, 218, 84, 'PLAY AGAIN', 'restart', '#6bdc85', 31);
+  button(ctx, buttons, 806, 488, 208, 92, 'PLAY AGAIN', 'restart', '#5fd977', 32);
 }
 
 function drawDefeat(ctx, G, t, buttons) {
