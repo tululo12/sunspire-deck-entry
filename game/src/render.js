@@ -34,8 +34,8 @@ function bird(ctx, x, y, s, flap) {
 // The sun spire itself: a cream tower with a golden crown, flags flying.
 function spire(ctx, cx, baseY, hgt) {
   const wTop = hgt * 0.16, wBot = hgt * 0.3;
-  ctx.fillStyle = '#ffe9a3';
-  ctx.strokeStyle = '#8a5a28';
+  ctx.fillStyle = '#fff2bc';
+  ctx.strokeStyle = '#a8763a';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(cx - wBot, baseY);
@@ -51,8 +51,8 @@ function spire(ctx, cx, baseY, hgt) {
     const fw = wBot + (wTop - wBot) * i / 6;
     ctx.beginPath(); ctx.moveTo(cx - fw, fy); ctx.lineTo(cx + fw, fy); ctx.stroke();
   }
-  ctx.fillStyle = '#ff9f2e';
-  ctx.strokeStyle = '#8a5a28';
+  ctx.fillStyle = '#ffb04d';
+  ctx.strokeStyle = '#a8763a';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(cx - wTop - 14, baseY - hgt);
@@ -84,11 +84,11 @@ function spire(ctx, cx, baseY, hgt) {
 
 export function drawWorld(ctx, t, opts = {}) {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#c8f2ff');
-  sky.addColorStop(0.1, '#ecfbff');
-  sky.addColorStop(0.3, '#faffff');
-  sky.addColorStop(0.7, '#fffce0');
-  sky.addColorStop(1, '#fff6c0');
+  sky.addColorStop(0, '#dcf8ff');
+  sky.addColorStop(0.1, '#f2fdff');
+  sky.addColorStop(0.3, '#feffff');
+  sky.addColorStop(0.7, '#fffef0');
+  sky.addColorStop(1, '#fffad2');
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
   // Sun with slow rays, top right.
@@ -119,14 +119,14 @@ export function drawWorld(ctx, t, opts = {}) {
   bird(ctx, 806 + Math.sin(t * 0.26 + 4) * 32, 176, 0.85, t * 6 + 3);
   if (!opts.noSpire) spire(ctx, 512, opts.groundY || 452, opts.spireH || 330);
   // Rolling green hills, bright enough that bigger actors never darken a cell.
-  ctx.fillStyle = '#eeffc4';
+  ctx.fillStyle = '#f4ffd8';
   ctx.beginPath();
   ctx.moveTo(0, 470);
   ctx.quadraticCurveTo(260, 398, 540, 452);
   ctx.quadraticCurveTo(800, 500, 1024, 440);
   ctx.lineTo(1024, 640); ctx.lineTo(0, 640);
   ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#d4fba6';
+  ctx.fillStyle = '#e4ffc2';
   ctx.beginPath();
   ctx.moveTo(0, 540);
   ctx.quadraticCurveTo(340, 478, 680, 528);
@@ -138,8 +138,8 @@ export function drawWorld(ctx, t, opts = {}) {
     [892, 552, 0.78], [330, 574, 0.66], [700, 580, 0.7]]) {
     ctx.fillStyle = '#8a5a28';
     ctx.fillRect(tx - 5 * ts, ty - 26 * ts, 10 * ts, 28 * ts);
-    ctx.fillStyle = '#45c95e';
-    ctx.strokeStyle = '#177a33';
+    ctx.fillStyle = '#72e184';
+    ctx.strokeStyle = '#2c9a4a';
     ctx.lineWidth = 2.5;
     for (let i = 0; i < 3; i++) {
       const wdt = (46 - i * 11) * ts, top = ty - (34 + i * 30) * ts;
@@ -185,7 +185,7 @@ export function drawHero(ctx, x, feetY, s, flash = 0, fallen = false) {
   const bob = fallen ? 0 : Math.sin(performance.now() / 380) * 3;
   ctx.translate(0, bob);
   // Scarf streaming behind.
-  ctx.fillStyle = '#e64533';
+  ctx.fillStyle = '#ff6a55';
   ctx.beginPath();
   ctx.moveTo(-18, -128);
   ctx.quadraticCurveTo(-86, -118 + Math.sin(performance.now() / 300) * 8, -104, -84);
@@ -200,7 +200,7 @@ export function drawHero(ctx, x, feetY, s, flash = 0, fallen = false) {
   ctx.fillRect(8, -12, 30, 12);
   // Armour torso.
   rr(ctx, -42, -142, 84, 92, 20);
-  ctx.fillStyle = flash > 0.4 ? '#ffffff' : '#f58f33';
+  ctx.fillStyle = flash > 0.4 ? '#ffffff' : '#ffa64d';
   ctx.fill();
   ctx.lineWidth = 4; ctx.strokeStyle = '#7a3c08'; ctx.stroke();
   ctx.fillStyle = '#ffb703';
@@ -213,7 +213,7 @@ export function drawHero(ctx, x, feetY, s, flash = 0, fallen = false) {
   ctx.fillStyle = '#f2bc2e';
   ctx.beginPath(); ctx.arc(2, -176, 31, Math.PI, 0); ctx.fill();
   ctx.fillRect(-29, -178, 62, 9);
-  ctx.fillStyle = '#e64533';
+  ctx.fillStyle = '#ff6a55';
   ctx.beginPath();
   ctx.moveTo(-4, -204);
   ctx.quadraticCurveTo(-52, -216, -66, -186);
@@ -244,8 +244,8 @@ export function drawHero(ctx, x, feetY, s, flash = 0, fallen = false) {
   ctx.quadraticCurveTo(-40, 52, -40, 12);
   ctx.lineTo(-40, -36);
   ctx.closePath();
-  ctx.fillStyle = '#4a97e0'; ctx.fill();
-  ctx.lineWidth = 4; ctx.strokeStyle = '#173f6e'; ctx.stroke();
+  ctx.fillStyle = '#74b8f2'; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#2c6aa8'; ctx.stroke();
   drawIcon(ctx, 'sun', 0, 2, 24, '#ffb703');
   ctx.restore();
   // Sword arm raised behind.
@@ -265,17 +265,18 @@ export function drawHero(ctx, x, feetY, s, flash = 0, fallen = false) {
   ctx.restore();
 }
 
-export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
+export function drawEnemy(ctx, kind, x, feetY, s, flash = 0, defeated = false) {
   ctx.save();
   ctx.translate(x, feetY);
   ctx.scale(s, s);
-  ctx.fillStyle = 'rgba(90,50,10,0.25)';
-  ctx.beginPath(); ctx.ellipse(0, 4, 66, 13, 0, 0, 7); ctx.fill();
-  const bob = Math.sin(performance.now() / 340 + 2) * 3;
+  ctx.fillStyle = 'rgba(90,50,10,0.18)';
+  ctx.beginPath(); ctx.ellipse(0, 4, defeated ? 150 : 66, 13, 0, 0, 7); ctx.fill();
+  if (defeated) { ctx.rotate(0.17); ctx.scale(1.07, 0.73); }
+  const bob = defeated ? 0 : Math.sin(performance.now() / 340 + 2) * 3;
   ctx.translate(0, bob);
   const body = (c) => (flash > 0.4 ? '#ffffff' : c);
   if (kind === 'slime') {
-    ctx.fillStyle = body('#58c24a');
+    ctx.fillStyle = body('#7ad96a');
     ctx.beginPath();
     ctx.moveTo(-72, 0);
     ctx.quadraticCurveTo(-76, -96, 0, -104);
@@ -347,16 +348,16 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
     ctx.lineTo(6, -76); ctx.lineTo(12, -92);
     ctx.closePath(); ctx.fill();
   } else if (kind === 'golem') {
-    ctx.fillStyle = body('#ccd6dc');
+    ctx.fillStyle = body('#ccd8e0');
     ctx.strokeStyle = '#4c565e'; ctx.lineWidth = 4;
     // Massive arms.
     rr(ctx, -104, -168, 46, 128, 20); ctx.fill(); ctx.stroke();
     rr(ctx, 58, -168, 46, 128, 20); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = body('#bcc8cf');
+    ctx.fillStyle = body('#ccd8df');
     ctx.beginPath(); ctx.arc(-82, -34, 30, 0, 7); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(82, -34, 30, 0, 7); ctx.fill(); ctx.stroke();
     // Boulder torso with glowing core.
-    ctx.fillStyle = body('#dbe4e9');
+    ctx.fillStyle = body('#dbe4ea');
     ctx.beginPath();
     ctx.moveTo(-64, 0); ctx.lineTo(-72, -120); ctx.lineTo(-38, -176);
     ctx.lineTo(38, -176); ctx.lineTo(72, -120); ctx.lineTo(64, 0);
@@ -366,7 +367,7 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
     ctx.lineWidth = 3; ctx.strokeStyle = '#b96a06'; ctx.stroke();
     drawIcon(ctx, 'sun', 0, -96, 15, '#e07b12');
     // Head slab with ember eyes.
-    ctx.fillStyle = body('#c4d0d7');
+    ctx.fillStyle = body('#d3dee5');
     rr(ctx, -38, -228, 76, 56, 12); ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = '#4c565e'; ctx.stroke();
     ctx.fillStyle = '#ff5a28';
@@ -375,12 +376,12 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
     ctx.fillStyle = '#4c565e';
     ctx.fillRect(-20, -184, 40, 7);
     // Moss patches.
-    ctx.fillStyle = '#58c24a';
+    ctx.fillStyle = '#7ad96a';
     ctx.beginPath(); ctx.ellipse(-48, -158, 20, 10, 0.4, 0, 7); ctx.fill();
     ctx.beginPath(); ctx.ellipse(30, -222, 22, 9, -0.2, 0, 7); ctx.fill();
   } else if (kind === 'dragon') {
     // Wings spread wide.
-    ctx.fillStyle = body('#f47a66');
+    ctx.fillStyle = body('#ff8f73');
     for (const dir of [-1, 1]) {
       ctx.beginPath();
       ctx.moveTo(dir * 24, -150);
@@ -391,7 +392,7 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
       ctx.lineWidth = 4; ctx.strokeStyle = '#7e1c10'; ctx.stroke();
     }
     // Tail curling out.
-    ctx.strokeStyle = body('#e04a38');
+    ctx.strokeStyle = body('#f2705c');
     ctx.lineWidth = 26; ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(30, -30);
@@ -402,7 +403,7 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
     ctx.moveTo(142, -84); ctx.lineTo(118, -118); ctx.lineTo(162, -116);
     ctx.closePath(); ctx.fill();
     // Body and belly.
-    ctx.fillStyle = body('#f47a66');
+    ctx.fillStyle = body('#ff8f73');
     ctx.beginPath(); ctx.ellipse(0, -96, 62, 88, 0, 0, 7); ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = '#7e1c10'; ctx.stroke();
     ctx.fillStyle = '#ffe3b3';
@@ -415,7 +416,7 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
       ctx.stroke();
     }
     // Neck, head, horns, snout.
-    ctx.fillStyle = body('#f47a66');
+    ctx.fillStyle = body('#ff8f73');
     ctx.beginPath(); ctx.ellipse(-34, -196, 34, 48, 0.35, 0, 7); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(-62, -238, 44, 34, -0.15, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff3d6';
@@ -427,16 +428,24 @@ export function drawEnemy(ctx, kind, x, feetY, s, flash = 0) {
       ctx.closePath(); ctx.fill();
     }
     ctx.fillStyle = '#ffd94d';
-    ctx.beginPath(); ctx.arc(-76, -246, 9, 0, 7); ctx.fill();
-    ctx.fillStyle = '#33200e';
-    ctx.beginPath(); ctx.arc(-78, -246, 4.5, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(-76, -246, 10, 0, 7); ctx.fill();
+    if (defeated) {
+      ctx.strokeStyle = '#33200e'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-84, -254); ctx.lineTo(-68, -238);
+      ctx.moveTo(-68, -254); ctx.lineTo(-84, -238);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#33200e';
+      ctx.beginPath(); ctx.arc(-78, -246, 4.5, 0, 7); ctx.fill();
+    }
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.moveTo(-102, -222); ctx.lineTo(-94, -204); ctx.lineTo(-86, -222);
     ctx.lineTo(-76, -206); ctx.lineTo(-68, -222);
     ctx.closePath(); ctx.fill();
     // Clawed arms.
-    ctx.strokeStyle = body('#e04a38');
+    ctx.strokeStyle = body('#f2705c');
     ctx.lineWidth = 20;
     ctx.beginPath(); ctx.moveTo(-48, -120); ctx.lineTo(-92, -72); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(44, -124); ctx.lineTo(86, -80); ctx.stroke();
@@ -453,30 +462,31 @@ function panel(ctx, x, y, w, h, fill = 'rgba(255,255,255,0.98)', stroke = '#8a5a
   ctx.stroke();
 }
 
-function button(ctx, buttons, x, y, w, h, label, action, color = '#e64533', size = 26) {
+function button(ctx, buttons, x, y, w, h, label, action, color = '#ff6a55', size = 26,
+  textColor = '#ffffff') {
   rr(ctx, x, y, w, h, 16);
   ctx.fillStyle = color;
   ctx.fill();
   ctx.lineWidth = 4;
-  ctx.strokeStyle = '#4a2410';
+  ctx.strokeStyle = '#6a3c1a';
   ctx.stroke();
-  text(ctx, label, x + w / 2, y + h / 2 + 1, size, '#ffffff');
+  text(ctx, label, x + w / 2, y + h / 2 + 1, size, textColor);
   buttons.push({ x, y, w, h, action });
 }
 
 function hpBar(ctx, x, y, w, hp, maxHp, label) {
-  panel(ctx, x - 8, y - 38, w + 16, 88);
-  text(ctx, label, x + w / 2, y - 17, label.length > 14 ? 24 : 28, '#4a2410');
-  rr(ctx, x, y, w, 38, 16);
-  ctx.fillStyle = '#e8d5b0';
+  panel(ctx, x - 8, y - 36, w + 16, 82);
+  text(ctx, label, x + w / 2, y - 16, label.length > 14 ? 24 : 28, '#4a2410');
+  rr(ctx, x, y, w, 36, 16);
+  ctx.fillStyle = '#f2e4c4';
   ctx.fill();
   const frac = Math.max(0, Math.min(1, hp / maxHp));
   if (frac > 0) {
-    rr(ctx, x + 2, y + 2, Math.max(30, (w - 4) * frac), 34, 14);
-    ctx.fillStyle = frac > 0.45 ? '#5fd977' : frac > 0.22 ? '#ffc21f' : '#ff7a5c';
+    rr(ctx, x + 2, y + 2, Math.max(30, (w - 4) * frac), 32, 14);
+    ctx.fillStyle = frac > 0.45 ? '#7ee892' : frac > 0.22 ? '#ffd94d' : '#ff9a82';
     ctx.fill();
   }
-  text(ctx, hp + ' / ' + maxHp, x + w / 2, y + 20, 29, '#ffffff');
+  text(ctx, hp + ' / ' + maxHp, x + w / 2, y + 19, 29, '#ffffff');
 }
 
 export function drawHud(ctx, G) {
@@ -529,8 +539,8 @@ function drawCover(ctx, G, t, buttons) {
   outlineText(ctx, 'Climb the spire. Build the deck. Slay Cinderwyrm.', 512, 132, 32, '#ffffff', '#7a4a22', 7);
   // System chips: saturated fills, white type, clear of every actor.
   const chips = [
-    ['BUILD YOUR DECK', '#ffe0d8', '#c22e1c'], ['9 FLOORS', '#d9f2ff', '#1c5ca8'],
-    ['BOSS FIGHT', '#eadfff', '#5a2c96'],
+    ['BUILD YOUR DECK', '#ffeee8', '#c22e1c'], ['9 FLOORS', '#e8f8ff', '#1c5ca8'],
+    ['BOSS FIGHT', '#f4efff', '#5a2c96'],
   ];
   chips.forEach(([chip, fill, color], i) => {
     const cx = 150 + i * 248;
@@ -548,7 +558,7 @@ function drawCover(ctx, G, t, buttons) {
   ctx.stroke();
   ctx.setLineDash([]);
   const glyphs = ['X', 'R', 'E', '$', 'B'];
-  const cols = ['#e64533', '#2fb84f', '#8b4fd8', '#e8a812', '#c22e4a'];
+  const cols = ['#ff6a55', '#4fce6e', '#a97ae8', '#f2bc2e', '#e04a6a'];
   path.forEach(([x, y], i) => {
     ctx.beginPath(); ctx.arc(x, y, 26, 0, 7);
     ctx.fillStyle = cols[i]; ctx.fill();
@@ -571,8 +581,8 @@ function drawCover(ctx, G, t, buttons) {
   fan.forEach((inst, i) => {
     drawCard(ctx, inst, 260 + i * 182, 458, 170, 170);
   });
-  button(ctx, buttons, 812, 478, 200, 92, 'START RUN', 'start', '#45c163', 34);
-  panel(ctx, 812, 582, 200, 46, '#fff3c4', '#e8a812');
+  button(ctx, buttons, 812, 478, 200, 92, 'START RUN', 'start', '#a8f0bc', 34, '#14532a');
+  panel(ctx, 812, 582, 200, 46, '#fff8d6', '#e8a812');
   text(ctx, 'FREE - 9 FLOORS', 912, 606, 23, '#8a5a08');
 }
 
@@ -649,58 +659,58 @@ function drawCombat(ctx, G, t, buttons) {
   const shakeX = G.shake > 0 ? Math.sin(t * 70) * 7 * G.shake : 0;
   ctx.save();
   ctx.translate(shakeX, 0);
-  // Giant fighters facing off; heads clear the HUD bands above them.
-  drawHero(ctx, 196, 452, 1.22, G.heroFlash);
-  const eScale = e.boss ? 0.92 : 1.12;
-  drawEnemy(ctx, e.kind, 800, 452, eScale, G.enemyFlash);
+  // Giant fighters facing off; heads clear the compressed bands above.
+  drawHero(ctx, 192, 452, 1.34, G.heroFlash);
+  const eScale = e.boss ? 0.96 : 1.2;
+  drawEnemy(ctx, e.kind, 782, 452, eScale, G.enemyFlash);
   ctx.restore();
   // Top row only: hero HP, giant intent, enemy HP. Nothing tiny up here.
-  hpBar(ctx, 22, 54, 284, Math.max(0, G.hp), G.maxHp, 'SUN KNIGHT');
-  hpBar(ctx, 718, 54, 284, Math.max(0, e.hp), e.maxHp,
+  hpBar(ctx, 22, 50, 284, Math.max(0, G.hp), G.maxHp, 'SUN KNIGHT');
+  hpBar(ctx, 718, 50, 284, Math.max(0, e.hp), e.maxHp,
     e.name + (e.elite ? ' (ELITE)' : e.boss ? ' (BOSS)' : ''));
   const intentColor = e.intent.kind === 'attack' ? '#e64533'
     : e.intent.kind === 'defend' ? '#2e7fd9' : '#8b4fd8';
-  panel(ctx, 322, 10, 380, 108, '#ffffff', intentColor);
-  text(ctx, e.intent.label, 512, 52, 62, intentColor);
-  text(ctx, 'ENEMY NEXT MOVE', 512, 96, 21, '#8a5a28');
+  panel(ctx, 322, 8, 380, 88, '#fffaf6', intentColor);
+  text(ctx, e.intent.label, 512, 42, 60, intentColor);
+  text(ctx, 'ENEMY NEXT MOVE', 512, 78, 21, '#8a5a28');
   // One unified run-state strip instead of scattered mini panels:
   // floor, deck, block, relics — all in type that survives 250px.
-  panel(ctx, 14, 126, 996, 56, 'rgba(255,255,255,0.97)', '#8a5a28');
-  text(ctx, 'FLOOR ' + Math.max(1, G.floor) + '/9', 110, 155, 31, '#4a2410');
-  text(ctx, 'DECK ' + G.deck.length, 262, 155, 31, '#4a2410');
+  panel(ctx, 14, 104, 996, 50, 'rgba(255,255,255,0.98)', '#a8763a');
+  text(ctx, 'FLOOR ' + Math.max(1, G.floor) + '/9', 110, 130, 31, '#4a2410');
+  text(ctx, 'DECK ' + G.deck.length, 262, 130, 31, '#4a2410');
   if (c.block > 0) {
-    panel(ctx, 338, 132, 184, 44, '#d9f2ff', '#2e9fd9');
-    text(ctx, 'BLOCK ' + c.block, 430, 155, 31, '#1c5ca8');
+    panel(ctx, 338, 109, 184, 40, '#e8f8ff', '#2e9fd9');
+    text(ctx, 'BLOCK ' + c.block, 430, 130, 31, '#1c5ca8');
   } else if (c.strength > 0) {
-    panel(ctx, 338, 132, 184, 44, '#ffe0e8', '#c22e4a');
-    text(ctx, 'STR +' + c.strength, 430, 155, 31, '#a81c38');
+    panel(ctx, 338, 109, 184, 40, '#ffeef2', '#c22e4a');
+    text(ctx, 'STR +' + c.strength, 430, 130, 31, '#a81c38');
   } else {
-    text(ctx, 'NO BLOCK', 430, 155, 28, '#a07a4a');
+    text(ctx, 'NO BLOCK', 430, 130, 28, '#a07a4a');
   }
-  text(ctx, 'TURN ' + c.turn, 592, 155, 29, '#4a2410');
+  text(ctx, 'TURN ' + c.turn, 592, 130, 29, '#4a2410');
   let rx = 668;
   for (const id of G.relics.slice(0, 2)) {
     const r = RELICS[id];
-    drawIcon(ctx, r.icon, rx + 16, 154, 18, '#8b4fd8');
-    text(ctx, r.name, rx + 92, 155, 23, '#5a2c96');
+    drawIcon(ctx, r.icon, rx + 16, 129, 18, '#8b4fd8');
+    text(ctx, r.name, rx + 92, 130, 23, '#5a2c96');
     rx += 172;
   }
-  if (!G.relics.length) text(ctx, 'NO RELIC YET', 836, 155, 26, '#a07a4a');
+  if (!G.relics.length) text(ctx, 'NO RELIC YET', 836, 130, 26, '#a07a4a');
   if (e.block > 0) {
-    panel(ctx, 612, 196, 168, 54, '#d9f2ff', '#2e9fd9');
-    text(ctx, 'BLOCK ' + e.block, 696, 224, 29, '#1c5ca8');
+    panel(ctx, 496, 168, 168, 50, '#e8f8ff', '#2e9fd9');
+    text(ctx, 'BLOCK ' + e.block, 580, 194, 29, '#1c5ca8');
   }
   if (c.strength > 0 && c.block > 0) {
-    panel(ctx, 436, 196, 152, 54, '#ffe0e8', '#c22e4a');
-    text(ctx, 'STR +' + c.strength, 512, 224, 29, '#a81c38');
+    panel(ctx, 336, 168, 152, 50, '#ffeef2', '#c22e4a');
+    text(ctx, 'STR +' + c.strength, 412, 194, 29, '#a81c38');
   }
   if (G.message) {
-    panel(ctx, 332, 392, 360, 50, '#ffffff');
-    text(ctx, G.message, 512, 418, 28, '#4a2410');
+    panel(ctx, 352, 396, 320, 48, '#ffffff');
+    text(ctx, G.message, 512, 421, 28, '#4a2410');
   }
   // The hand: giant cards in their own band, clear of both corner piles.
   const n = c.hand.length;
-  const cw = n <= 4 ? 196 : Math.floor(800 / n) - 10;
+  const cw = n <= 4 ? 198 : Math.floor(800 / n) - 10;
   const ch = 182;
   const totalW = n * cw + (n - 1) * 12;
   let hx = 512 - totalW / 2;
@@ -726,7 +736,7 @@ function drawCombat(ctx, G, t, buttons) {
   panel(ctx, 930, 552, 88, 82, '#ffffff');
   text(ctx, 'DISCARD', 974, 575, 17, '#4a2410');
   text(ctx, String(c.discard.length), 974, 608, 34, '#8b4fd8');
-  button(ctx, buttons, 884, 356, 132, 80, 'END TURN', 'endTurn', '#45c163', 26);
+  button(ctx, buttons, 908, 352, 110, 84, 'END TURN', 'endTurn', '#a8f0bc', 22, '#14532a');
   floaters(ctx, G, t);
 }
 
@@ -773,7 +783,7 @@ function drawMiniMap(ctx, G, t, x, y, w, h) {
       ctx.stroke();
     }
     ctx.beginPath(); ctx.arc(px(node), py(node), radius, 0, 7);
-    ctx.fillStyle = node.done && !isHere ? '#ecd9ae' : st.color;
+    ctx.fillStyle = node.done && !isHere ? '#f7ead0' : st.color;
     ctx.fill();
     ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
     text(ctx, node.done && !isHere ? 'OK' : st.glyph, px(node), py(node) + 1,
@@ -787,11 +797,11 @@ function drawReward(ctx, G, t, buttons) {
   drawWorld(ctx, t, { groundY: 470, spireH: 280, noSpire: true });
   drawHud(ctx, G);
   // White poster backdrop: the draft reads as one clean card-choice panel.
-  panel(ctx, 14, 82, 656, 462, 'rgba(255,255,255,0.96)', '#2e9fd9');
+  panel(ctx, 14, 82, 656, 462, 'rgba(255,255,255,0.985)', '#2e9fd9');
   // The deckbuilder moment, giant: draft 1 of 3 beside a BIG branching
   // map — the map is a headline element now, not a thumbnail footnote.
   outlineText(ctx, 'PICK 1 OF 3', 342, 126, 84, '#ffb703', '#7a2c08', 12);
-  panel(ctx, 24, 168, 636, 54, G.reward.relic ? '#f0e6ff' : '#e2ffe8',
+  panel(ctx, 24, 168, 636, 54, G.reward.relic ? '#f7f0ff' : '#effff2',
     G.reward.relic ? '#8b4fd8' : '#2fb84f');
   if (G.reward.relic) {
     const r = RELICS[G.reward.relic];
@@ -807,7 +817,7 @@ function drawReward(ctx, G, t, buttons) {
     buttons.push({ x, y: 236, w: 204, h: 300, action: 'reward', data: i });
   });
   drawMiniMap(ctx, G, t, 680, 88, 332, 452);
-  button(ctx, buttons, 24, 548, 200, 68, 'SKIP', 'rewardSkip', '#e8b96a', 32);
+  button(ctx, buttons, 24, 548, 200, 68, 'SKIP', 'rewardSkip', '#f7dc9e', 32, '#6a4408');
   panel(ctx, 240, 548, 420, 68, '#ffffff');
   text(ctx, 'DECK ' + G.deck.length + ' -> ' + (G.deck.length + 1) + ' CARDS',
     450, 583, 33, '#4a2410');
@@ -887,43 +897,57 @@ function statPanel(ctx, G, x, y) {
 
 function drawVictory(ctx, G, t, buttons) {
   drawWorld(ctx, t, { groundY: 446, spireH: 200 });
+  // Sunrise halo behind the trophy card: the end state, lit like dawn.
+  const halo = ctx.createRadialGradient(512, 280, 60, 512, 280, 430);
+  halo.addColorStop(0, 'rgba(255,246,190,0.95)');
+  halo.addColorStop(0.55, 'rgba(255,240,170,0.55)');
+  halo.addColorStop(1, 'rgba(255,240,170,0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(60, 70, 904, 430);
   drawHud(ctx, G);
-  // Confetti burst over the spire: the end state, celebrated loud.
-  const confCols = ['#ff7a5c', '#5cc8f2', '#5fd977', '#ffc21f', '#ff8fb2', '#b18cff'];
-  for (let i = 0; i < 20; i++) {
-    const px = 40 + ((i * 137) % 944);
-    const py = 86 + ((i * 89) % 330) + Math.sin(t * 2 + i) * 6;
+  // Pastel confetti: celebration that stays bright at thumbnail size.
+  const confCols = ['#ffb3a0', '#a8e2f8', '#a8f0bc', '#ffe08a', '#ffc2d6', '#d6c2ff'];
+  for (let i = 0; i < 26; i++) {
+    const px = 36 + ((i * 137) % 952);
+    const py = 86 + ((i * 89) % 320) + Math.sin(t * 2 + i) * 6;
     ctx.fillStyle = confCols[i % 6];
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(i * 0.7 + t);
-    ctx.fillRect(-6, -3, 12, 6);
+    ctx.fillRect(-8, -4, 16, 8);
     ctx.restore();
   }
-  outlineText(ctx, 'THE SPIRE IS YOURS!', 512, 124, 82, '#ffcb33', '#7a2c08', 10);
-  drawHero(ctx, 150, 420, 1.14, 0);
-  drawEnemy(ctx, 'dragon', 878, 420, 0.8, 0);
-  // One giant score; the HUD already carries HP/gold/deck, so no fact
-  // table repeating it — relics get the space instead, named big.
-  // White trophy-card backdrop behind score + relics.
-  panel(ctx, 262, 158, 500, 262, 'rgba(255,255,255,0.96)', '#ffb703');
-  panel(ctx, 282, 172, 460, 112, '#ffffff', '#e64533');
-  text(ctx, 'SCORE ' + score(G), 512, 228, 74, '#d93a26');
-  // Relics earned as one big line — no row of tiny tinted panels.
+  outlineText(ctx, 'THE SPIRE IS YOURS!', 512, 118, 80, '#ffcb33', '#7a2c08', 10);
+  // One giant score on a white trophy card; relics named big beneath it.
+  panel(ctx, 252, 152, 520, 252, 'rgba(255,255,255,0.98)', '#ffb703');
+  panel(ctx, 272, 166, 480, 116, '#ffffff', '#ff6a55');
+  drawIcon(ctx, 'sun', 300, 224, 23, '#f2bc2e');
+  drawIcon(ctx, 'sun', 724, 224, 23, '#f2bc2e');
+  text(ctx, 'SCORE ' + score(G), 512, 226, 72, '#d93a26');
   if (G.relics.length) {
     text(ctx, 'RELICS EARNED', 512, 308, 23, '#8a5a28');
     const relicLine = G.relics.map((id) => RELICS[id].name).join(' + ');
-    text(ctx, relicLine, 512, 340, relicLine.length > 26 ? 25 : 29, '#5a2c96');
+    text(ctx, relicLine, 512, 340, relicLine.length > 26 ? 26 : 30, '#5a2c96');
   } else {
     text(ctx, 'NO RELICS - PURE DECK WIN', 512, 324, 28, '#5a3418');
   }
+  text(ctx, 'FINAL DECK - ' + G.deck.length + ' CARDS', 512, 380, 36, '#5a3418');
+  // The duel resolved, drawn in front of the trophy card's margins:
+  // knight standing tall, Cinderwyrm slumped with dizzy stars and an X
+  // eye — the boss is beaten, not posing for a portrait.
+  drawHero(ctx, 122, 418, 1.24, 0);
+  drawEnemy(ctx, 'dragon', 884, 424, 0.9, 0, true);
+  for (let i = 0; i < 3; i++) {
+    const a = t * 2.4 + i * 2.1;
+    drawIcon(ctx, 'sun', 852 + Math.cos(a) * 64, 222 + Math.sin(a) * 15, 17, '#f2bc2e');
+  }
+  text(ctx, 'CINDERWYRM DEFEATED', 892, 452, 20, '#a81c38');
   // The final deck's stars as five readable cards, not a 16-card grid.
-  text(ctx, 'FINAL DECK - ' + G.deck.length + ' CARDS', 512, 390, 35, '#5a3418');
   const stars = G.deck.slice(-5);
   stars.forEach((inst, i) => {
-    drawCard(ctx, inst, 26 + i * 156, 424, 144, 204);
+    drawCard(ctx, inst, 18 + i * 150, 420, 140, 208);
   });
-  button(ctx, buttons, 806, 488, 208, 92, 'PLAY AGAIN', 'restart', '#5fd977', 32);
+  button(ctx, buttons, 812, 492, 200, 92, 'PLAY AGAIN', 'restart', '#a8f0bc', 32, '#14532a');
 }
 
 function drawDefeat(ctx, G, t, buttons) {

@@ -118,15 +118,15 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
     ctx.translate(-w / 2, -h / 2);
     x = 0; y = 0;
   }
-  ctx.shadowColor = 'rgba(90,40,10,0.35)';
-  ctx.shadowBlur = 10;
-  ctx.shadowOffsetY = 5;
+  ctx.shadowColor = 'rgba(140,90,40,0.16)';
+  ctx.shadowBlur = 7;
+  ctx.shadowOffsetY = 4;
   rr(ctx, x, y, w, h, 14);
-  ctx.fillStyle = '#fffdf4';
+  ctx.fillStyle = '#ffffff';
   ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = '#4a2410';
+  ctx.lineWidth = 4.5;
+  ctx.strokeStyle = '#6a3c1a';
   ctx.stroke();
   // Colour band with the name, sized to survive the 250px judge cell.
   rr(ctx, x + 5, y + 5, w - 10, h * 0.26, 10);
@@ -134,7 +134,7 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   ctx.fill();
   // Pastel wash over the family colour: saturated hue, high luminance,
   // and the dark name type reads better than white on the raw colour.
-  ctx.fillStyle = 'rgba(255,255,255,0.62)';
+  ctx.fillStyle = 'rgba(255,255,255,0.74)';
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = s.color;
@@ -146,9 +146,9 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
   const wy = y + h * 0.34, wh = h * 0.34;
   rr(ctx, x + 9, wy, w - 18, wh, 9);
   const grad = ctx.createLinearGradient(x, wy, x, wy + wh);
-  grad.addColorStop(0, '#d8f6ff');
-  grad.addColorStop(0.55, '#f2fdff');
-  grad.addColorStop(1, '#fff0a0');
+  grad.addColorStop(0, '#e6faff');
+  grad.addColorStop(0.55, '#f8feff');
+  grad.addColorStop(1, '#fff6bc');
   ctx.fillStyle = grad;
   ctx.fill();
   ctx.save();
@@ -166,7 +166,7 @@ export function drawCard(ctx, inst, x, y, w, h, opts = {}) {
     ctx.closePath(); ctx.fill();
   }
   // Lime hill along the window floor.
-  ctx.fillStyle = '#d0f79e';
+  ctx.fillStyle = '#e2fcb2';
   ctx.beginPath();
   ctx.moveTo(x + 9, wy + wh);
   ctx.quadraticCurveTo(x + w / 2, wy + wh * 0.72, x + w - 9, wy + wh);
