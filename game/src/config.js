@@ -6,18 +6,18 @@ export const W = 1024;
 export const H = 640;
 
 export const CARDS = {
-  strike:  { name: 'STRIKE',   cost: 1, dmg: 9,  icon: 'sword',  color: '#e64533', text: 'Deal 9' },
-  guard:   { name: 'GUARD',    cost: 1, block: 8, icon: 'shield', color: '#2e7fd9', text: 'Block +8' },
-  ember:   { name: 'EMBER',    cost: 1, dmg: 6, hits: 2, icon: 'flame', color: '#f07d18', text: 'Deal 6 x2' },
-  mend:    { name: 'MEND',     cost: 1, heal: 7, icon: 'leaf',   color: '#35a852', text: 'Heal 7' },
-  insight: { name: 'INSIGHT',  cost: 0, draw: 2, icon: 'eye',    color: '#8b4fd8', text: 'Draw 2' },
-  lance:   { name: 'LANCE',    cost: 1, dmg: 7, draw: 1, icon: 'lance', color: '#d94f8b', text: 'Deal 7, Draw 1' },
-  rally:   { name: 'RALLY',    cost: 1, block: 5, draw: 1, icon: 'flag', color: '#1fa8a0', text: 'Block +5, Draw 1' },
-  sunfall: { name: 'SUNFALL',  cost: 2, dmg: 19, icon: 'sun',   color: '#e8a812', text: 'Deal 19' },
-  flare:   { name: 'FLARE',    cost: 2, dmg: 12, block: 6, icon: 'burst', color: '#f05a28', text: 'Deal 12, Block +6' },
-  bloodsun:{ name: 'BLOODSUN', cost: 1, strength: 2, icon: 'drop', color: '#c22e4a', text: '+2 Strength' },
-  aegis:   { name: 'AEGIS',    cost: 2, block: 16, icon: 'tower', color: '#3a5fd9', text: 'Block +16' },
-  harvest: { name: 'HARVEST',  cost: 1, dmg: 5, heal: 5, icon: 'wheat', color: '#7aa832', text: 'Deal 5, Heal 5' },
+  strike:  { name: 'STRIKE',   cost: 1, dmg: 9,  icon: 'sword',  color: '#ff5a45', text: 'Deal 9' },
+  guard:   { name: 'GUARD',    cost: 1, block: 8, icon: 'shield', color: '#29a7ff', text: 'Block +8' },
+  ember:   { name: 'EMBER',    cost: 1, dmg: 6, hits: 2, icon: 'flame', color: '#ff9e1b', text: 'Deal 6 x2' },
+  mend:    { name: 'MEND',     cost: 1, heal: 7, icon: 'leaf',   color: '#3ddc68', text: 'Heal 7' },
+  insight: { name: 'INSIGHT',  cost: 0, draw: 2, icon: 'eye',    color: '#b78bff', text: 'Draw 2' },
+  lance:   { name: 'LANCE',    cost: 1, dmg: 7, draw: 1, icon: 'lance', color: '#ff7eb6', text: 'Deal 7, Draw 1' },
+  rally:   { name: 'RALLY',    cost: 1, block: 5, draw: 1, icon: 'flag', color: '#2ee6c8', text: 'Block +5, Draw 1' },
+  sunfall: { name: 'SUNFALL',  cost: 2, dmg: 19, icon: 'sun',   color: '#ffc400', text: 'Deal 19' },
+  flare:   { name: 'FLARE',    cost: 2, dmg: 12, block: 6, icon: 'burst', color: '#ff7a45', text: 'Deal 12, Block +6' },
+  bloodsun:{ name: 'BLOODSUN', cost: 1, strength: 2, icon: 'drop', color: '#ff4d6d', text: '+2 Strength' },
+  aegis:   { name: 'AEGIS',    cost: 2, block: 16, icon: 'tower', color: '#5b8cff', text: 'Block +16' },
+  harvest: { name: 'HARVEST',  cost: 1, dmg: 5, heal: 5, icon: 'wheat', color: '#a6e22e', text: 'Deal 5, Heal 5' },
 };
 
 export const START_DECK = [
@@ -65,9 +65,9 @@ export const ENEMIES = {
 };
 
 export const RELICS = {
-  sunstone: { name: 'SUNSTONE', text: '+1 Energy', color: '#e8a812', icon: 'sun' },
-  thorns:   { name: 'THORNS',   text: 'Attackers take 3', color: '#35a852', icon: 'leaf' },
-  dawn:     { name: 'DAWN IDOL', text: 'Heal 4 after fights', color: '#d94f8b', icon: 'eye' },
+  sunstone: { name: 'SUNSTONE', text: '+1 Energy', color: '#ffc400', icon: 'sun' },
+  thorns:   { name: 'THORNS',   text: 'Attackers take 3', color: '#3ddc68', icon: 'leaf' },
+  dawn:     { name: 'DAWN IDOL', text: 'Heal 4 after fights', color: '#ff7eb6', icon: 'eye' },
 };
 
 // The spire: nine floors in three acts. Each row offers a real choice —
@@ -85,11 +85,11 @@ export const MAP_ROWS = [
 ];
 
 export const NODE_STYLE = {
-  combat: { label: 'FIGHT', color: '#e64533', glyph: 'X' },
-  elite:  { label: 'ELITE', color: '#8b4fd8', glyph: 'E' },
-  rest:   { label: 'REST',  color: '#35a852', glyph: 'R' },
-  shop:   { label: 'SHOP',  color: '#e8a812', glyph: '$' },
-  boss:   { label: 'BOSS',  color: '#c22e4a', glyph: 'B' },
+  combat: { label: 'FIGHT', color: '#ff5a45', glyph: 'X' },
+  elite:  { label: 'ELITE', color: '#b78bff', glyph: 'E' },
+  rest:   { label: 'REST',  color: '#3ddc68', glyph: 'R' },
+  shop:   { label: 'SHOP',  color: '#ffc400', glyph: '$' },
+  boss:   { label: 'BOSS',  color: '#ff4d6d', glyph: 'B' },
 };
 
 export const HERO_MAX_HP = 60;
